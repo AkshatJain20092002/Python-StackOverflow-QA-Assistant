@@ -1,0 +1,348 @@
+[
+    {
+        "question": "How do I reverse a list in Python?",
+        "status_code": 200,
+        "response": {
+            "question": "How do I reverse a list in Python?",
+            "answer": "To iterate over a Python list in reverse without copying the list, the best approach is to use the `reversed()` function. This function returns an iterator that yields elements one at a time, thus avoiding the overhead of creating a new list. \n\nHere's an example of how to use `reversed()`:\n\n```python\nmy_list = [1, 2, 3, 4, 5]\nfor item in reversed(my_list):\n    print(item)\n```\n\nAlternatively, if you want to reverse the list in place (modifying the original list), you can use the `list.reverse()` method. However, this will change the order of the original list:\n\n```python\nmy_list = [1, 2, 3, 4, 5]\nmy_list.reverse()\nprint(my_list)  # Output will be [5, 4, 3, 2, 1]\n```\n\nIf you are looking for a way to reverse a list without using a loop, you can also use slicing:\n\n```python\nmy_list = [1, 2, 3, 4, 5]\nreversed_list = my_list[::-1]\nprint(reversed_list)  # Output will be [5, 4, 3, 2, 1]\n```\n\nHowever, note that slicing creates a new list, which may not be suitable for very large lists if you want to avoid copying.\n\nIn summary, for efficiency and to avoid copying, use `reversed()`. If you need to reverse the list in place, use `list.reverse()`. \n\nSources:\n- Need to iterate over a Python list in reverse as fast as possible\n- Algorithm to reverse list items in place?\n- How can one reverse the order of a list in Python without using a loop?",
+            "sources": [
+                {
+                    "title": "Need to iterate over a Python list in reverse as fast as possible",
+                    "tag": "['python', 'list', 'python-3.x', 'iteration']",
+                    "question_score": 5,
+                    "answer_score": 12,
+                    "snippet": "Tag: ['python', 'list', 'python-3.x', 'iteration'] Question Title: Need to iterate over a Python list in reverse as fast as possible Question: I'm using Python 3.2.3. What's the fastest way to iterate over a list in reverse? [::-1], reversed, list.reverse() or maybe some other way? I'm dealing with a list of about 5e6 elements or so, so I really need to avoid copying the list.  Answer: reversed should be best as it returns an iterator, so it doesn't copy the list, just yields one element at a ti ...(etc)"
+                },
+                {
+                    "title": "Algorithm to reverse list items in place?",
+                    "tag": "['python', 'reverse']",
+                    "question_score": 2,
+                    "answer_score": 2,
+                    "snippet": "Tag: ['python', 'reverse'] Question Title: Algorithm to reverse list items in place? Question: I'm learning about data structures and algorithm efficiency in my CS class right now, and I've created an algorithm to return a new list of items that in reverse order from the original list.  I'm trying to figure out how to do this in place with Python lists using recursion, but the solution is eluding me.  Here is my code:  def reverse_list(in_list):     n = len(in_list)     print('List is: ', in_lis ...(etc)"
+                },
+                {
+                    "title": "How can one reverse the order of a list in Python without using a loop?",
+                    "tag": "['python', 'list', 'list-comprehension']",
+                    "question_score": 3,
+                    "answer_score": 6,
+                    "snippet": "Tag: ['python', 'list', 'list-comprehension'] Question Title: How can one reverse the order of a list in Python without using a loop? Question: How can one reverse the order of a list in Python without using a loop? There are no other constraints on the solution space.  Answer: a = ['a','b','c']   you can try  b = a[::-1]   It will reverse the list without using loop.  You can use the same trick on any sequence/container/iterable to get item reversed. ...(etc)"
+                }
+            ],
+            "metadata": {
+                "response_time": "6.19233775138855 sec",
+                "retrieved_documents": 3,
+                "unique_sources": 3
+            }
+        }
+    },
+    {
+        "question": "What is the difference between a list and tuple?",
+        "status_code": 200,
+        "response": {
+            "question": "What is the difference between a list and tuple?",
+            "answer": "Lists and tuples in Python are similar but serve different purposes based on their characteristics:\n\n1. **Mutability**:\n   - **Lists** are mutable, meaning you can change their content (add, remove, or modify elements).\n   - **Tuples** are immutable, meaning once they are created, their content cannot be changed.\n\n2. **Use Cases**:\n   - **Tuples** are typically used for small collections of related data that may be of different types, similar to records or structs in other languages. For example, a Cartesian coordinate can be represented as a tuple of two or three numbers.\n   - **Lists** are used for collections of items that are generally of the same type and can vary in size, similar to arrays in other programming languages.\n\n3. **Functionality**:\n   - Lists offer more functionality with methods like `count` and `index`, which are not available for tuples. The only significant operation you can perform on a tuple that you cannot on a list is hashing, which allows tuples to be used as keys in dictionaries or items in sets.\n\n4. **Performance**:\n   - While tuples are lighter and can be more efficient in terms of memory usage, the difference in performance when using lists instead of tuples is often negligible in the context of function call overhead.\n\n5. **Named Tuples**:\n   - Python also provides `namedtuple`, which allows you to create tuple-like objects with named fields, adding structure to the data while still being lightweight compared to classes.\n\nIn summary, choose a tuple for small, heterogeneous collections of data where immutability is desired, and choose a list for larger, homogeneous collections where you need to modify the data.\n\n**Sources**:\n- When should I use one or the other, and why?",
+            "sources": [
+                {
+                    "title": "Python: what is the difference between (1,2,3) and [1,2,3], and when should I use each?",
+                    "tag": "['python', 'list', 'tuples']",
+                    "question_score": 31,
+                    "answer_score": 26,
+                    "snippet": "When should I use one or the other, and why?  Answer: From the Python FAQ:\r \r \r   Lists and tuples, while similar in many respects, are generally used in fundamentally different ways. Tuples can be thought of as being similar to Pascal records or C structs; they're small collections of related data which may be of different types which are operated on as a group. For example, a Cartesian coordinate is appropriately represented as a tuple of two or three numbers.\r   \r   Lists, on the other hand,  ...(etc)"
+                },
+                {
+                    "title": "excess positional arguments, unpacking argument lists or tuples, and extended iterable unpacking",
+                    "tag": "['python', 'list', 'tuples']",
+                    "question_score": 5,
+                    "answer_score": 7,
+                    "snippet": "I would say that the design problem (old and very long in the tooth!) is with the fact that when you're receiving arbitrary arguments you're getting them as a tuple, when a list would be more useful in many cases with no real downside (the tiny amount of extra processing and memory that may be needed to make a list instead of a tuple is negligible in the context of function call overhead -- or sequence unpacking, for that matter; the extra processing and memory needed to make a list as well as a ...(etc)"
+                },
+                {
+                    "title": "What's the difference between list and tuples?",
+                    "tag": "['python', 'list', 'tuples']",
+                    "question_score": 555,
+                    "answer_score": 636,
+                    "snippet": "There are some interesting articles on this issue, e.g. \"Python Tuples are Not Just Constant Lists\" or \"Understanding tuples vs. lists in Python\". The official Python documentation also mentions this (\"Tuples are immutable, and usually contain an heterogeneous sequence ...\").  In a statically typed language like Haskell the values in a tuple generally have different types and the length of the tuple must be fixed. In a list the values all have the same type and the length is not fixed. So the di ...(etc)"
+                }
+            ],
+            "metadata": {
+                "response_time": "5.975810527801514 sec",
+                "retrieved_documents": 3,
+                "unique_sources": 3
+            }
+        }
+    },
+    {
+        "question": "How do I read a CSV file using pandas?",
+        "status_code": 200,
+        "response": {
+            "question": "How do I read a CSV file using pandas?",
+            "answer": "To read a CSV file with a non-standard format in Pandas, you can use the `pd.read_csv()` function with specific parameters to handle the peculiarities of the file. \n\nFor the first example, where the CSV file has rows and columns separated by `|` and includes comment lines, you can use the following code:\n\n```python\nimport pandas as pd\nimport io\n\ntemp = u\"\"\"--------------\n|A|B|C|\n--------------\n|1|2|3|\n--------------\n|4|5|6|\n--------------\n|7|8|9|\n--------------\"\"\"\n# Replace io.StringIO(temp) with the filename for actual use\ndf = pd.read_csv(io.StringIO(temp), sep=\"|\", comment='-').dropna(axis=1, how='all')\n\nprint(df)\n```\n\nThis will output:\n\n```\n   A  B  C\n0  1  2  3\n1  4  5  6\n2  7  8  9\n```\n\nFor the second example, where the CSV file has dates as headers and the first column contains labels, you can read it using:\n\n```python\nimport pandas as pd\n\ndf = pd.read_csv(\"path_to_your_file.csv\", header=None)\nprint(df)\n```\n\nYou may need to adjust the parameters based on the specific structure of your CSV file, such as using `header=None` if there are no headers or specifying a different delimiter if necessary.\n\n**Sources:**\n- How to read strange csv files in Pandas?\n- pandas reading csv orientation",
+            "sources": [
+                {
+                    "title": "How to read strange csv files in Pandas?",
+                    "tag": "['python', 'csv', 'pandas']",
+                    "question_score": 5,
+                    "answer_score": 10,
+                    "snippet": "Tag: ['python', 'csv', 'pandas'] Question Title: How to read strange csv files in Pandas? Question: I would like to read sample csv file shown in below  --------------  |A|B|C|  --------------  |1|2|3|  --------------  |4|5|6|  --------------  |7|8|9|  --------------   I tried   pd.read_csv(\"sample.csv\",sep=\"|\")   But it didn't work well.  How can I read this csv?  Answer: You can add parameter comment to read_csv and then remove columns with NaN by dropna:  import pandas as pd import io  temp=u ...(etc)"
+                },
+                {
+                    "title": "what is the difference [pandas.read_csv(filename) ]and [pandas.DataFrame.from_csv(filename)]",
+                    "tag": "['python', 'pandas', 'dataframe']",
+                    "question_score": 2,
+                    "answer_score": 2,
+                    "snippet": "As explained in the documentation, I would recommend using the more powerful pandas.read_csv() than pandas.DataFrame.from_csv() . ...(etc)"
+                },
+                {
+                    "title": "pandas reading csv orientation",
+                    "tag": "['python', 'csv', 'pandas']",
+                    "question_score": 7,
+                    "answer_score": 4,
+                    "snippet": "Tag: ['python', 'csv', 'pandas'] Question Title: pandas reading csv orientation Question: Hei I'm trying to read in pandas the csv file you can download from http://www.euribor-ebf.eu/assets/modules/rateisblue/processed_files/hist_EURIBOR_2012.csv (euribor rates I think you can imagine the reason I would like to have this file!). The file is a CSV file but it is somehow strangely oriented. If you import it in Excel file has the format      02/01/2012,03/01/2012,04/01/2012,,,,  1w 0.652,0.626,0.6 ...(etc)"
+                }
+            ],
+            "metadata": {
+                "response_time": "5.365971326828003 sec",
+                "retrieved_documents": 3,
+                "unique_sources": 3
+            }
+        }
+    },
+    {
+        "question": "How do I create a virtual environment?",
+        "status_code": 200,
+        "response": {
+            "question": "How do I create a virtual environment?",
+            "answer": "To create a virtual environment using `virtualenv`, you can simply run the following command in your terminal:\n\n```bash\nvirtualenv .\n```\n\nThis command will create a virtual environment in the current directory. If you want to create a virtual environment in your user home directory, you can specify the path like this:\n\n```bash\nvirtualenv ~/myenv\n```\n\nIf you want to link or copy all your existing packages into the new virtual environment, you can use the `--system-site-packages` option when creating the virtual environment. This allows the virtual environment to access the packages installed in the system Python environment. Here’s how you can do it:\n\n```bash\nvirtualenv --system-site-packages ~/myenv\n```\n\nThis way, you won't need to reinstall packages like `ipython`, `scipy`, or any other packages you have already installed.\n\nAdditionally, if you are using `virtualenvwrapper`, it can simplify the management of multiple virtual environments. You can create a new environment with:\n\n```bash\nmkvirtualenv myenv\n```\n\nThis command will create and activate a new virtual environment named `myenv`.\n\nFor more detailed steps on setting up a virtual environment, you can refer to the tutorial linked in the context.\n\n**Sources:**\n- How do I create a virtual environment?",
+            "sources": [
+                {
+                    "title": "Eclipse unable to get info on the interpreter in virtual environment",
+                    "tag": "['python', 'django', 'eclipse', 'pydev']",
+                    "question_score": 2,
+                    "answer_score": 2,
+                    "snippet": "virtualenv .   Worked like a charm.  If you need it, you can go through the full steps to set up a virtual environment here:  http://simononsoftware.com/virtualenv-tutorial/ ...(etc)"
+                },
+                {
+                    "title": "How to get virtualenv to use dist-packages on Ubuntu?",
+                    "tag": "['python', 'ubuntu', 'virtualenv', 'packages', 'environment']",
+                    "question_score": 11,
+                    "answer_score": 11,
+                    "snippet": "Naturally, I now want to use virtualenv to create one virtual environment in my user home directory which I will source/activate for my future projects. However, I would like this virtual environment, while being created, to link/copy all of my packages in locations (1) and (3) in the list above. The main reason for this is that I don't want to go through the pip install process (if it is even possible) to re-install ipython, scipy, the astro-packages, etc. for this (and maybe other) virtual env ...(etc)"
+                },
+                {
+                    "title": "Multiple versions of python when installing a package with aptitude",
+                    "tag": "['python', 'numpy', 'aptitude']",
+                    "question_score": 3,
+                    "answer_score": 4,
+                    "snippet": "Here is a question with a similar solution.  In addition, I use virtualenvwrapper because I find it makes life a lot easier to manage multiple environments. ...(etc)"
+                }
+            ],
+            "metadata": {
+                "response_time": "4.500511407852173 sec",
+                "retrieved_documents": 3,
+                "unique_sources": 3
+            }
+        }
+    },
+    {
+        "question": "Explain Python decorators.",
+        "status_code": 200,
+        "response": {
+            "question": "Explain Python decorators.",
+            "answer": "Python decorators are a higher-level construct that allows you to modify functions, methods, or class definitions at the time of their definition. They are essentially callable Python objects that wrap another function, enhancing or altering its behavior without modifying the function's code directly.\n\nThe syntax for using decorators is straightforward. You can apply a decorator to a function using the `@decorator_name` syntax, which is more concise and immediately indicates that the function is being modified. For example:\n\n```python\n@mydecorator\ndef f(...):\n    # body of f\n```\n\nThis is equivalent to:\n\n```python\ndef f(...):\n    # body of f\nf = mydecorator(f)\n```\n\nThe primary advantage of using decorators is that they make the code cleaner and more readable by reducing redundancy and clearly indicating the modifications being applied to the function.\n\nIn summary, Python decorators are useful for adding functionality to functions or methods in a clean and readable manner, while the decorator pattern is a design pattern typically used in statically typed languages to add behavior to objects at runtime.\n\n**Sources:**\n- In Python, what are some examples of when decorators greatly simplify a task?\n- Whats the difference between Python decorators and Decorator Pattern?",
+            "sources": [
+                {
+                    "title": "Whats the difference between Python decorators and Decorator Pattern?",
+                    "tag": "['python', 'design-patterns', 'decorator']",
+                    "question_score": 19,
+                    "answer_score": 19,
+                    "snippet": "Decorators in Python - Despite the name, Python decorators are not an implementation of the decorator pattern. The decorator pattern is a design pattern used in statically typed object-oriented programming languages to allow functionality to be added to objects at run time; Python decorators add functionality to functions and methods at definition time, and thus are a higher-level construct than decorator-pattern classes. The decorator pattern itself is trivially implementable in Python, because ...(etc)"
+                },
+                {
+                    "title": "In Python, what are some examples of when decorators greatly simplify a task?",
+                    "tag": "['python', 'decorator']",
+                    "question_score": 5,
+                    "answer_score": 8,
+                    "snippet": "Tag: ['python', 'decorator'] Question Title: In Python, what are some examples of when decorators greatly simplify a task? Question: Trying to find examples of when decorators might be really beneficial, and when not so much. Sample code is appreciated.  Answer: Decorators are simple syntax for a specific way to call higher-order functions, so if you're focusing just on the syntax it's unlikely to make a great difference.  IOW, wherever you can say  @mydecorator def f(...):   # body of f   you c ...(etc)"
+                }
+            ],
+            "metadata": {
+                "response_time": "4.330787658691406 sec",
+                "retrieved_documents": 3,
+                "unique_sources": 2
+            }
+        }
+    },
+    {
+        "question": "How to play cricket?",
+        "status_code": 200,
+        "response": {
+            "question": "How to play cricket?",
+            "answer": "**I don't have enough information in my knowledge base to answer this.**",
+            "sources": [
+                {
+                    "title": "Minimax explained for an idiot",
+                    "tag": "['python', 'minimax', 'tic-tac-toe']",
+                    "question_score": 9,
+                    "answer_score": 15,
+                    "snippet": "Step 2: Score all boards at the bottom of the tree  For a simple game like Tic-Tac-Toe make the score 0 if you lose, 50 tie, 100 win.  Step 3: Propagate the score up the tree  This is where the min-max come into play.  The score of a previously unscored board depends on its children and who gets to play.  If it is the opponents play you assume he always makes the worst possible move, so you choose the minimum of all the children.  If it is your turn you assume you'll make the best possible move, ...(etc)"
+                },
+                {
+                    "title": "Regular expression for date doesn't match in python's RE module",
+                    "tag": "['python', 'regex']",
+                    "question_score": 2,
+                    "answer_score": 2,
+                    "snippet": "AK CAPE NEWENHAM    PAEH  EHM   70305  58 39N  162 04W  161   X     T          6                                                                                                   US AK CAPE ROMANZOF    PACZ  CZF   70212  61 47N  166 02W  146   X     T          6                                                                                                   US AK CENTRAL          PARL               65 34N  144 47W  284   X                7                                                         ...(etc)"
+                },
+                {
+                    "title": "Using memoization but still code runs forever",
+                    "tag": "['python', 'c', 'algorithm', 'recursion', 'memoization']",
+                    "question_score": 4,
+                    "answer_score": 3,
+                    "snippet": "}     return 0; }  int readScore() {     char ch;     int ans2=0;     ch = getchar();     //ch = getchar();     //ans = ans*10 + ch-'0';     //printf(\"sadasdas %d\\n\",ch );     while(ch!='/')     {         ch=getchar();         //printf(\" ch = %d\\n\", ch-'0');         if(ch!='/')         ans2 = ans2*10 + ch-'0';      }     //printf(\"%d\\n\",ans );     return ans2; }  float recursion(int balls, int reqRuns, int wickets) {     if (reqRuns<=0)         return 1;     if (balls==120||wickets==10)          ...(etc)"
+                }
+            ],
+            "metadata": {
+                "response_time": "0.962287187576294 sec",
+                "retrieved_documents": 3,
+                "unique_sources": 3
+            }
+        }
+    },
+    {
+        "question": "What is the capital of France?",
+        "status_code": 200,
+        "response": {
+            "question": "What is the capital of France?",
+            "answer": "**I don't have enough information in my knowledge base to answer this.**",
+            "sources": [
+                {
+                    "title": "Find a list of things (e.g. a list of rivers) using NLTK",
+                    "tag": "['python', 'nltk']",
+                    "question_score": 2,
+                    "answer_score": 2,
+                    "snippet": "'meeting', 'Mammoth_Cave_National_Park', 'Zion_National_Park', 'watershed', 'water_parting', 'divide', 'Yangon', 'Rangoon', \"N'Djamena\", 'Ndjamena', 'Fort-Lamy', 'capital_of_Chad', 'Kinshasa', 'Leopoldville', 'Saxony', 'Sachsen', 'Saxe', 'Cologne', 'Koln', 'Mannheim', 'Rhineland', 'Rheinland', 'Ruhr', 'Ruhr_Valley', 'West_Bank', 'Pennines', 'Pennine_Chain', 'Ottawa', 'Canadian_capital', 'capital_of_Canada', 'Antwerpen', 'Antwerp', 'Anvers', 'Orleans', 'Rhone-Alpes', 'Friesland', 'Timbuktu', 'Byd ...(etc)"
+                },
+                {
+                    "title": "Return a list of weekdays",
+                    "tag": "['python']",
+                    "question_score": 10,
+                    "answer_score": 13,
+                    "snippet": "For example, although France is not my default locale, I can set it to be the current one  for testing purposes as shown below. Note: According to this Capitalization of day names article, the names of the days of the week are not capitalized in French like they are in my default English locale, but that is taken into account automatically, too, which means the weekday name passed to it must be in the language of the current locale and is also case-sensitive. Of course you could modify the funct ...(etc)"
+                },
+                {
+                    "title": "handling too many categorical features using scikit-learn",
+                    "tag": "['python', 'numpy', 'scikit-learn']",
+                    "question_score": 3,
+                    "answer_score": 6,
+                    "snippet": "sex: Female, Male. capital-gain: continuous. capital-loss: continuous. hours-per-week: continuous. native-country: United-States, Cambodia, England, Puerto-Rico, Canada, Germany, Outlying-US(Guam-USVI-etc), India, Japan, Greece, South, China, Cuba, Iran, Honduras, Philippines, Italy, Poland, Jamaica, Vietnam, Mexico, Portugal, Ireland, France, Dominican-Republic, Laos, Ecuador, Taiwan, Haiti, Columbia, Hungary, Guatemala, Nicaragua, Scotland, Thailand, Yugoslavia, El-Salvador, Trinadad&Tobago, P ...(etc)"
+                }
+            ],
+            "metadata": {
+                "response_time": "1.1328799724578857 sec",
+                "retrieved_documents": 3,
+                "unique_sources": 3
+            }
+        }
+    },
+    {
+        "question": "Write a complete e-commerce website in Python.",
+        "status_code": 200,
+        "response": {
+            "question": "Write a complete e-commerce website in Python.",
+            "answer": "To develop an e-commerce site using Python, Django is a strong choice due to its robust features and community support. Django can handle various requirements such as user logins, registration, shopping carts, payment gateways, and content management for admin users. \n\nHere are some key points to consider:\n\n1. **Framework Choice**: Django is well-suited for building e-commerce websites. It provides built-in features for user authentication, database management, and an admin interface, which can simplify the development process.\n\n2. **E-commerce Packages**: You can leverage existing Django packages like Django Oscar or Saleor, which are specifically designed for e-commerce applications. These packages can save you time by providing pre-built functionalities.\n\n3. **Static and Dynamic Content**: Django allows you to create both static pages (like \"About Us\" or \"Contact\") and dynamic content (like product listings and user accounts).\n\n4. **Scalability**: Django can handle a growing number of users, making it suitable for sites expecting hundreds to thousands of visitors.\n\n5. **Integration with Machine Learning**: If you plan to incorporate machine learning tools, Django can integrate with various Python libraries, allowing you to enhance your e-commerce site with personalized recommendations or analytics.\n\nHere’s a simple example of how you might set up a basic Django view for a product listing:\n\n```python\nfrom django.shortcuts import render\nfrom .models import Product\n\ndef product_list(request):\n    products = Product.objects.all()\n    return render(request, 'product_list.html', {'products': products})\n```\n\nIn this example, `Product` would be a model representing your products, and `product_list.html` would be a template displaying the products.\n\nIn summary, Django is a suitable framework for building your e-commerce site, and you can utilize various packages to enhance your development process.\n\n**Sources:**\n- E-commerce from scratch or not\n- WHich framework should i use for building ecommerce site in Python",
+            "sources": [
+                {
+                    "title": "E-commerce from scratch or not",
+                    "tag": "['php', 'python', 'django', 'magento', 'e-commerce']",
+                    "question_score": 8,
+                    "answer_score": 4,
+                    "snippet": "Tag: ['php', 'python', 'django', 'magento', 'e-commerce'] Question Title: E-commerce from scratch or not Question: I need to develop a new site with the e-commerce part. I'm here to get some hints from you on which road I should go on.  The site will have a static part which include some static pages and the e-commerce part for sell the products. I'm a Django and PHP developer but this is the first time I need to develop an e-commerce.  I see there's some solutions like Satchmo for Django and Ma ...(etc)"
+                },
+                {
+                    "title": "WHich framework should i use for building ecommerce site in Python",
+                    "tag": "['python', 'frameworks']",
+                    "question_score": 7,
+                    "answer_score": 6,
+                    "snippet": "Tag: ['python', 'frameworks'] Question Title: WHich framework should i use for building ecommerce site in Python Question: I have chosen Python as a langauge to build my ecommerce webiste.  The site will contains  1)Logins 2)registration 3)SHop Cart 4)Payment gateway 5)Admin can edit some content pages   I have started learning basic python.  But i want to build website and i have to start with one framework  the web users can vary fromm 100's to 1000's  SO which Framework will be best . I have  ...(etc)"
+                },
+                {
+                    "title": "How to create simple web site with python?",
+                    "tag": "['python', 'web-applications', 'website']",
+                    "question_score": 20,
+                    "answer_score": 10,
+                    "snippet": "Tag: ['python', 'web-applications', 'website'] Question Title: How to create simple web site with python? Question: How to create simple web site with python?   I mean really simple, f.ex, you see text \"Hello World\", and there are button \"submit\", which (onClick) will show ajax box \"submit successful\".   I want to start develop some stuff with Python, and I don't know where to start ;)  Answer: I was hoping more elaborate answers would be given to this question, since it's a sensitive subject. P ...(etc)"
+                }
+            ],
+            "metadata": {
+                "response_time": "7.858130931854248 sec",
+                "retrieved_documents": 3,
+                "unique_sources": 3
+            }
+        }
+    },
+    {
+        "question": "Write code for DFS in C++ and Java?",
+        "status_code": 200,
+        "response": {
+            "question": "Write code for DFS in C++ and Java?",
+            "answer": "I don't have enough information in my knowledge base to answer this.",
+            "sources": [
+                {
+                    "title": "Running algorithms in compiled C/C++ code within a Java/PHP/Python framework?",
+                    "tag": "['java', 'php', 'c++', 'python', 'c']",
+                    "question_score": 2,
+                    "answer_score": 4,
+                    "snippet": "Tag: ['java', 'php', 'c++', 'python', 'c'] Question Title: Running algorithms in compiled C/C++ code within a Java/PHP/Python framework? Question: Occasionally, I have come across programming techniques that involve creating application frameworks or websites in Java, PHP or Python, but when complex algorithms are needed, writing those out in C or C++ and running them as API-like function calls within your Java/PHP/Python code.  I have been googling and searching around the net for this, and unl ...(etc)"
+                },
+                {
+                    "title": "How to assert image present in selenium python web driver?",
+                    "tag": "['python', 'image', 'selenium', 'webdriver', 'assert']",
+                    "question_score": 3,
+                    "answer_score": 2,
+                    "snippet": "Here is sample Java code, ...(etc)"
+                },
+                {
+                    "title": "Find an efficient way to integrate different language libraries into one project using Python as the \"glue\"",
+                    "tag": "['java', 'c++', 'python', 'nlp', 'wrapper']",
+                    "question_score": 6,
+                    "answer_score": 5,
+                    "snippet": "Answer: I would simply advise not doing this.  Don't implement stuff in C/C++ \"for speed\".  The performance benefit is not likely to be as great as you expect; e.g. compared with implementing in Java using \"best practice\" design and performance techniques.  Don't try and glue lots of languages together.  You are setting yourself up for lots of portability issues, difficulties in debugging, and reliability issues; e.g. due to C / C++ bugs crashing the JVM.  In addition, there are performance over ...(etc)"
+                }
+            ],
+            "metadata": {
+                "response_time": "1.6694207191467285 sec",
+                "retrieved_documents": 3,
+                "unique_sources": 3
+            }
+        }
+    },
+    {
+        "question": "sdvah ssdgs",
+        "status_code": 200,
+        "response": {
+            "question": "sdvah ssdgs",
+            "answer": "I don't have enough information in my knowledge base to answer this.",
+            "sources": [
+                {
+                    "title": "Split a list into nested lists on a value",
+                    "tag": "['python', 'list-comprehension', 'nested-lists']",
+                    "question_score": 19,
+                    "answer_score": 27,
+                    "snippet": "Slightly modified Ryan's code, hope you don't mind. ssplit was based on the idea of Karl. Added statements handling some special cases to became ssplit2 which is the best solution I may provide. ...(etc)"
+                },
+                {
+                    "title": "How to write regular expressions to match white space delimited multi-line column data",
+                    "tag": "['python', 'regex', 'parsing', 'text']",
+                    "question_score": 2,
+                    "answer_score": 2,
+                    "snippet": "s200_13tb_400gb  1     +3 system, vhs_de 1:0-23,      1      53T /  218T (25% ) -ssd_48gb-ram             ny_writes, vhs 2:0-23, 3:0-                                                     _hide_spare,   1,3-19,21-25                                                     ssd_metadata   , 4:0-23,                                                                       5:0-23,                                                                         6:0-23,                                                     ...(etc)"
+                }
+            ],
+            "metadata": {
+                "response_time": "1.0044963359832764 sec",
+                "retrieved_documents": 3,
+                "unique_sources": 2
+            }
+        }
+    }
+]

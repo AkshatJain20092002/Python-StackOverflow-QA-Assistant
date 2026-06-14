@@ -1,0 +1,15 @@
+gunicorn
+uvicorn
+fastapi
+
+python-dotenv
+openai
+langchain
+langchain-openai
+langchain-core
+langchain-community
+langchain-huggingface
+faiss-cpu
+
+sentence-transformers
+pandas
